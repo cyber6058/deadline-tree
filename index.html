@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f3e6">
+  <meta name="description" content="A personal contest preflight agent dressed in an ugly holiday sweater. Fix a movie that's one second too long, watch the tree light up, then try your own files privately.">
+  <title>Deadline Tree • A very ugly submission checker</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="file" viewBox="0 0 24 24"><path d="M3 19V5a1 1 0 0 1 1-1h6l3 3h7a1 1 0 0 1 1 1v11Z"/><path d="M8 13h8m-4-4v8"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+  <symbol id="retry" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 .2 5"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="mark" viewBox="0 0 24 24"><path d="M12 4v10m0 5v1"/></symbol>
+  <symbol id="link" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="m6 4 14 8-14 8ZM20 4v16"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></symbol>
+</svg>
+<header>
+  <a href="./" class="brand"><img width="40" height="40" src="icon.svg" alt="">Deadline Tree</a>
+  <nav><a id="repo" href="https://github.com/cyber6058/deadline-tree" target="_blank" rel="noopener">GitHub <svg><use href="#link"/></svg></a>
+    <button id="own" class="dark"><svg><use href="#file"/></svg>Check my files</button></nav>
+</header>
+<main>
+  <section id="art" aria-label="Interactive holiday sweater">
+    <div class="knit">
+      <canvas id="cloth" width="1200" height="1200" aria-hidden="true"></canvas>
+      <div id="stockings"></div>
+      <div id="snow" aria-hidden="true"></div>
+    </div>
+    <div id="timebar"><div><div class="eyebrow" id="clockLabel">DEMO DEADLINE</div><time id="count">-- : -- : --</time></div>
+      <button id="rush" title="Preview the last minute of the demo"><svg><use href="#play"/></svg>Last minute</button>
+    </div>
+  </section>
+  <section id="desk" aria-label="Submission checks">
+    <div class="meta"><div class="eyebrow" id="name">MIDNIGHT MITTEN</div><span id="mode">DEMO</span><button id="brief" class="plain"><svg><use href="#list"/></svg>Brief</button></div>
+    <h1 id="headline" aria-live="polite">Checking…</h1>
+    <p id="lede">Reading the rules and checking the files.</p>
+    <div id="checks"></div>
+    <div id="ready" hidden><span>✷</span><h2>All stitched up!</h2><p id="success"></p></div>
+    <details id="passed"><summary id="passCount"></summary><div id="passList"></div></details>
+    <div class="actions"><button class="plain" id="reset"><svg><use href="#retry"/></svg>Restart demo</button><button class="plain" id="report"><svg><use href="#download"/></svg>Save report</button></div>
+  </section>
+</main>
+<footer><button class="plain" id="audit"><span id="dot"></span><span id="via">Checking the sample folder…</span><span>↗</span></button><small>File checks only. You decide when to submit.</small></footer>
+<div class="sr" role="status" id="announce"></div>
+<dialog id="panel">
+  <div class="top"><h2 id="dialogTitle"></h2><button aria-label="Close" class="plain" id="closeBtn"><svg><use href="#close"/></svg></button></div>
+  <section id="formBox" hidden>
+    <p>Your files and brief stay in this browser. Use short English rules, one per line. Name each file or give one format.</p>
+    <form id="form">
+      <label for="rules">Submission brief</label>
+      <textarea id="rules" rows="6" required maxlength="2400" spellcheck="false"></textarea>
+      <details><summary>What can I check?</summary><p>Up to 12 lines. MP4 or WebM duration, PNG or JPEG dimensions, UTF-8 text and Markdown word counts, PDF and ZIP headers, file sizes in KB or MB. Use “at most”, “under”, “at least” or “exactly” before a limit. Other conditions may need review. Check the actual content, rights and rules yourself.</p></details>
+      <label for="when">Deadline in your time zone (optional)</label><input id="when" type="datetime-local">
+      <label for="files">Entry files <small>Up to 24 files, 128 MB each</small></label>
+      <input id="files" type="file" multiple>
+      <label for="spares">Backup files <small>Optional · Let the agent find better versions</small></label>
+      <input id="spares" type="file" multiple>
+      <p id="fileState"></p>
+      <button id="run" class="dark">Check files <svg><use href="#arrow"/></svg></button>
+    </form>
+  </section>
+  <div id="info"></div>
+</dialog>
+<noscript>This interactive preflight needs JavaScript.</noscript>
+</body>
+</html>

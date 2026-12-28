@@ -1,0 +1,9 @@
+{
+  "name": "deadline-tree",
+  "version": "1.0.0",
+  "description": "A hand-knit personal preflight agent for unfinished submissions.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node server.mjs", "test": "node --test" }
+}

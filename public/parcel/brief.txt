@@ -1,0 +1,5 @@
+One MP4 trailer, no longer than 60 seconds.
+Include a PNG poster at least 720 x 900 pixels.
+Disclose your AI tools in ai-note.txt.
+Attach the full credits in credits.txt.
+Provide a synopsis in pitch.txt of at most 50 words.

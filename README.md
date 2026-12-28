@@ -2,7 +2,11 @@
 
 A personal submission checker in an ugly Christmas sweater. I kept checking *whether* I had a trailer and forgetting to check *which cut* I had packed. Now the sweater tells on me.
 
-**[Try the live Fly Sprite](https://deadline-tree-caov5.sprites.app/)** · [Read the five-line brief](public/parcel/brief.txt) · [Hack-mas 2026](https://fly.io/hackmas/)
+**[Try the live Fly Sprite](https://deadline-tree-caov5.sprites.app/)** · [Interactive backup](https://cyber6058.github.io/deadline-tree/) · [26-second walkthrough](media/Deadline-Tree.mp4) · [Hack-mas 2026](https://fly.io/hackmas/)
+
+[![A worried knitted star, three red stockings, and an entry that exceeds the limit by one second.](media/live.png)](https://deadline-tree-caov5.sprites.app/)
+
+The live app can take a moment to wake. Click the status at the bottom to check the source and time. The [interactive backup](https://cyber6058.github.io/deadline-tree/) uses a bundled copy of the [five-rule brief](public/parcel/brief.txt) and the real sample files if the Sprite is unavailable. The walkthrough shows the connected run with captions and a cursor highlight.
 
 ### Thirty seconds to try it
 
